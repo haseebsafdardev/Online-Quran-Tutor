@@ -1,0 +1,84 @@
+/* ===== CONTAINER ===== */
+.juz-container {
+  min-height: 100vh;
+  background: #f5f7fb;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== HEADER ===== */
+.juz-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #0f9d58;
+  color: white;
+  padding: 15px 20px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== LOADER ===== */
+.loader {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 18px;
+}
+
+/* ===== LIST ===== */
+.juz-list {
+  padding: 15px;
+}
+
+/* ===== CARD ===== */
+.juz-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 15px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.juz-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== BADGE ===== */
+.juz-badge {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #0f9d58;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-right: 15px;
+}
+
+/* ===== CONTENT ===== */
+.juz-content {
+  flex: 1;
+}
+
+.arabic-text {
+  font-size: 18px;
+  direction: rtl;
+  font-family: "Amiri", serif;
+}
+
+/* ===== ARROW ===== */
+.arrow {
+  font-size: 22px;
+  color: #999;
+}

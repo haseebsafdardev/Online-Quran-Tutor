@@ -1,0 +1,145 @@
+/* ===== CONTAINER ===== */
+.surah-display {
+  min-height: 100vh;
+  background: #f9f7f4;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== TOP HEADER ===== */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #4caf50;
+  color: white;
+  padding: 15px 20px;
+}
+
+.top-header button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===== SURAH HEADER ===== */
+.surah-header {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.surah-header h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.surah-header p {
+  color: #8b7d6b;
+  font-size: 14px;
+}
+
+.divider {
+  width: 60px;
+  height: 2px;
+  background: #4caf50;
+  margin: 10px auto;
+}
+
+/* ===== LIST ===== */
+.ayah-list {
+  padding: 0 15px 20px;
+}
+
+/* ===== CARD ===== */
+.ayah-card {
+  background: white;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  border-left: 4px solid #4caf50;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* CONTENT */
+.ayah-content {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* NUMBER */
+.ayah-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e8f5e9;
+  color: #4caf50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* TEXT */
+.ayah-text {
+  flex: 1;
+  font-size: 32px;
+  line-height: 36px;
+  text-align: right;
+  direction: rtl;
+  font-family: "Amiri", serif;
+  color: #2c2416;
+}
+
+/* DIVIDER */
+.divider-line {
+  height: 1px;
+  background: #e8dfd5;
+  margin: 0 16px;
+}
+
+/* ===== LOADING ===== */
+.loading {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ddd;
+  border-top: 4px solid #4caf50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== ERROR ===== */
+.error {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.error button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #4caf50;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== EMPTY ===== */
+.empty {
+  text-align: center;
+  margin-top: 50px;
+}

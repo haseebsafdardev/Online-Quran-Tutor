@@ -1,0 +1,84 @@
+/* ===== CONTAINER ===== */
+.surah-container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== HEADER ===== */
+.surah-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #0f9d58;
+  color: white;
+  padding: 15px 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.surah-header button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===== LIST ===== */
+.surah-list {
+  padding: 15px;
+}
+
+/* ===== CARD ===== */
+.surah-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.surah-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== NUMBER ===== */
+.number-box {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  background: #0f9d58;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+/* ===== INFO ===== */
+.surah-info {
+  flex: 1;
+}
+
+.surah-info h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.surah-info p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #888;
+}
+
+/* ===== ARROW ===== */
+.arrow {
+  font-size: 22px;
+  color: #ccc;
+}

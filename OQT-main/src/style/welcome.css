@@ -1,0 +1,96 @@
+/* Main wrapper */
+.welcome-wrapper {
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #0f766e, #065f46);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Quranic Pattern Background */
+.quran-pattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.08;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.ayat {
+  font-size: 40px;
+  margin: 40px;
+  color: white;
+  font-family: "Amiri", serif;
+}
+
+/* Welcome Card */
+.welcome-card {
+  background: white;
+  padding: 40px 35px;
+  border-radius: 18px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  z-index: 2;
+}
+
+/* Logo */
+.logo {
+  width: 80px;
+  margin-bottom: 15px;
+}
+
+/* Title */
+.title {
+  font-size: 22px;
+  color: #065f46;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  margin: 8px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Primary button */
+.primary {
+  background: #0f766e;
+  color: white;
+  border: none;
+}
+
+.primary:hover {
+  background: #115e59;
+}
+
+/* Outline button */
+.outline {
+  background: transparent;
+  border: 2px solid #0f766e;
+  color: #0f766e;
+}
+
+.outline:hover {
+  background: #0f766e;
+  color: white;
+}
+
+/* Divider */
+.divider {
+  margin: 18px 0;
+  font-weight: bold;
+  color: #888;
+}
