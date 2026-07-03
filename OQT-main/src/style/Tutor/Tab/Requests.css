@@ -1,0 +1,395 @@
+
+/* =========================================================
+   PROFESSIONAL REQUESTS UI (SIDEBAR SAFE + MODERN WEB APP)
+========================================================= */
+
+/* ================= GLOBAL WRAPPER ================= */
+
+.requestsContainer {
+  min-height: 100vh;
+  background: #f4f6fb;
+
+  /* sidebar offset */
+  margin-left: 270px;
+  width: calc(100% - 270px);
+
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* center content */
+.requestsContainer > * {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ================= HEADER ================= */
+
+.requestHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: white;
+  padding: 16px 20px;
+
+  border-radius: 14px;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f7;
+
+  margin-bottom: 20px;
+}
+
+.requestHeader h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* refresh button */
+.refreshBtn {
+  background: #0f766e;
+  color: white;
+
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.refreshBtn:hover {
+  background: #0b5f59;
+  transform: translateY(-2px);
+}
+
+/* ================= LOADER ================= */
+
+.loadingOverlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+}
+
+.loaderBox {
+  background: white;
+  padding: 18px 24px;
+
+  border-radius: 12px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ================= EMPTY STATE ================= */
+
+.emptyContainer {
+  background: white;
+  padding: 40px;
+
+  border-radius: 14px;
+  text-align: center;
+
+  color: #6b7280;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* ================= REQUEST GRID ================= */
+
+.requestList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+/* ================= CARD ================= */
+
+.requestCard {
+  background: white;
+  border-radius: 16px;
+
+  padding: 18px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f7;
+
+  transition: 0.25s ease;
+}
+
+.requestCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ================= TOP ROW ================= */
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* student section */
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 55px;
+  height: 55px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 2px solid #10b981;
+}
+
+.studentInfo h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.studentInfo p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.actionBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.acceptBtn,
+.rejectBtn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.acceptBtn {
+  background: #10b981;
+  color: white;
+}
+
+.acceptBtn:hover {
+  background: #0e9f6e;
+  transform: translateY(-2px);
+}
+
+.rejectBtn {
+  background: #ef4444;
+  color: white;
+}
+
+.rejectBtn:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+
+/* ================= DIVIDER ================= */
+
+.divider {
+  height: 1px;
+  background: #eef2f7;
+  margin: 14px 0;
+}
+
+/* ================= INFO ================= */
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 13px;
+  color: #4b5563;
+  margin-bottom: 10px;
+}
+
+/* ================= VIEW SCHEDULE BUTTON ================= */
+
+.scheduleBtn {
+  width: 100%;
+  padding: 10px;
+
+  border-radius: 10px;
+  border: none;
+
+  background: #0f766e;
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.scheduleBtn:hover {
+  background: #0b5f59;
+}
+
+/* ================= MODAL ================= */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.6);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modalContainer {
+  width: 100%;
+  max-width: 600px;
+
+  background: white;
+  border-radius: 18px;
+
+  padding: 20px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+  animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= MODAL HEADER ================= */
+
+.modalTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 15px;
+}
+
+.modalAvatar {
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ================= SCHEDULE LIST ================= */
+
+.scheduleList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dayBox {
+  background: #f9fafb;
+  padding: 12px;
+
+  border-radius: 12px;
+}
+
+.slotList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.timeBadge {
+  background: #ecfdf5;
+  color: #047857;
+
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ================= CLOSE BUTTON ================= */
+
+.closeBtn {
+  width: 100%;
+  margin-top: 14px;
+
+  padding: 12px;
+
+  border-radius: 12px;
+  border: none;
+
+  background: #111827;
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  opacity: 0.9;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+  .requestsContainer {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+  }
+}
+
+@media (max-width: 600px) {
+  .requestsContainer {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .topRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actionBtns {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

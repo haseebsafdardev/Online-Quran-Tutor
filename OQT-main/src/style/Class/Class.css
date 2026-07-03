@@ -1,108 +1,203 @@
-/* Full-screen container */
-.container12 {
-    width: 100%;
-    height: 100vh;
-    /* full viewport height */
-    background-color: #f4f6fa;
-    font-family: 'Arial', sans-serif;
-    display: flex;
-    flex-direction: column;
+.class-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0b1220;
+  color: #e5e7eb;
+  font-family: "Inter", "Segoe UI", sans-serif;
 }
 
-/* Header */
-.header {
-    background: linear-gradient(90deg, #4f46e5, #6366f1);
-    /* gradient for modern look */
-    padding: 20px 15px;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    flex-shrink: 0;
-    /* do not shrink */
+/* ================= HEADER ================= */
+.class-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* Surah name */
-.surahName {
-    color: #fff;
-    font-weight: 700;
-    margin-bottom: 8px;
-    font-size: 28px;
+.class-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #f1f5f9;
 }
 
-/* Lesson title */
-.lessonTitle {
-    color: #dbeafe;
-    font-size: 18px;
+.timer {
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(250, 204, 21, 0.1);
+  color: #facc15;
+  font-weight: 600;
 }
 
-/* Ayat list */
-.ayatList {
-    flex: 1;
-    /* take remaining height */
-    overflow-y: auto;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    /* spacing between cards */
+/* ================= MAIN LAYOUT ================= */
+.class-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 2.3fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  overflow: hidden;
 }
 
-/* Ayat card */
-.ayatCard {
-    background-color: #fff;
-    padding: 20px 18px;
-    border-radius: 20px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: transform 0.2s;
+/* ================= LESSON PANEL ================= */
+.lesson-box {
+  background: rgba(17, 24, 39, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 18px;
+  overflow-y: auto;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
-.ayatCard:hover {
-    transform: translateY(-3px);
-    /* subtle hover effect */
+/* header inside lesson */
+.lesson-box::before {
+  content: "📘 Lesson Board";
+  display: block;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
 }
 
-/* Ayat text */
-.ayatText {
-    font-size: 36px;
-    text-align: right;
-    line-height: 1.3;
-    color: #111;
-    flex: 1;
+/* ================= AYAH CARD ================= */
+.ayat-card {
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-/* Ayat number circle */
-.ayatNumberCircle {
-    background-color: #4f46e5;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-left: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+.ayat-card:hover {
+  transform: translateY(-2px);
+  background: rgba(51, 65, 85, 0.6);
+  border-color: rgba(59, 130, 246, 0.3);
 }
 
-/* Ayat number */
-.ayatNumber {
-    color: #fff;
-    font-weight: 700;
-    font-size: 20px;
+/* ACTIVE STATE (FOCUS MODE) */
+.ayat-card.active-ayat {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: 1px solid rgba(59, 130, 246, 0.6);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+  transform: scale(1.01);
 }
 
-/* Scrollbar styling for web */
-.ayatList::-webkit-scrollbar {
-    width: 8px;
+.ayat-card span {
+  font-size: 15px;
+  color: #e2e8f0;
 }
 
-.ayatList::-webkit-scrollbar-track {
-    background: #e0e7ff33;
-    border-radius: 4px;
+.ayat-card small {
+  font-size: 12px;
+  color: #94a3b8;
 }
 
-.ayatList::-webkit-scrollbar-thumb {
-    background: #4f46e5;
-    border-radius: 4px;
+/* ================= VIDEO SECTION ================= */
+.video-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* label */
+.video-section::before {
+  content: "🎥 Live Classroom";
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+/* MAIN VIDEO (TEACHER / ACTIVE SPEAKER) */
+.video-box {
+  width: 100%;
+  height: 240px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* SMALL VIDEO */
+.video-box.small {
+  height: 160px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* ================= CONTROLS (ZOOM STYLE) ================= */
+.controls {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* BUTTONS */
+.controls button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  background: #2563eb;
+  transition: 0.2s;
+}
+
+.controls button:hover {
+  transform: translateY(-2px);
+  background: #1d4ed8;
+}
+
+.end-btn {
+  background: #ef4444 !important;
+}
+
+.end-btn:hover {
+  background: #dc2626 !important;
+}
+
+/* ================= SCROLLBAR ================= */
+.lesson-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lesson-box::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .class-body {
+    grid-template-columns: 1fr;
+  }
+
+  .video-box {
+    height: 180px;
+  }
+
+  .controls {
+    width: 92%;
+    flex-wrap: wrap;
+  }
 }

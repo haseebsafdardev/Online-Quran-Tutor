@@ -1,0 +1,173 @@
+/* ================= BASE ================= */
+.schedulePage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f6f8fc, #eef2f7);
+  padding: 28px;
+  font-family: "Inter", Arial, sans-serif;
+  color: #111827;
+}
+
+/* ================= HEADER ================= */
+.scheduleHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  padding: 10px 4px;
+}
+
+.scheduleHeader h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.scheduleHeader p {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.refreshBtn {
+  border: none;
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 6px 15px rgba(15, 118, 110, 0.2);
+  transition: all 0.25s ease;
+}
+
+.refreshBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(15, 118, 110, 0.25);
+}
+
+/* ================= WRAPPER ================= */
+.scheduleWrapper {
+  display: flex;
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* ================= TIME COLUMN ================= */
+.timeColumn {
+  flex-shrink: 0;
+  background: #f9fafb;
+  border-right: 1px solid #e5e7eb;
+}
+
+.columnHeader {
+  height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: #374151;
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* ================= TIME CELLS ================= */
+.timeCell {
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+  border-bottom: 1px solid #eef2f7;
+}
+
+/* ================= DAYS ================= */
+.daysContainer {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+}
+
+.dayColumn {
+  min-width: 110px;
+  border-left: 1px solid #eef2f7;
+}
+
+/* ================= SLOT CELLS ================= */
+.checkboxCell {
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.2s ease;
+}
+
+.checkboxCell:hover {
+  background: #f9fafb;
+}
+
+/* ================= CHECKBOX ================= */
+.scheduleCheckbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #0f766e;
+  transform: scale(1.05);
+}
+
+/* ================= LOADER ================= */
+.loadingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loaderBox {
+  background: white;
+  padding: 18px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #111827;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .schedulePage {
+    padding: 16px;
+  }
+
+  .scheduleHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .refreshBtn {
+    width: 100%;
+  }
+
+  .dayColumn {
+    min-width: 85px;
+  }
+
+  .timeCell,
+  .checkboxCell {
+    height: 52px;
+  }
+}

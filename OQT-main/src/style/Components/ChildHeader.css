@@ -1,0 +1,44 @@
+.headerContainer {
+  background-color: #0f172a;
+  height: 60px;
+  padding: 0 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #1e293b;
+}
+
+.userName {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.profileWrapper {
+  cursor: pointer;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 3px solid #14b8a6;
+  background-color: #eee;
+}
+
+.noImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noImageText {
+  font-size: 10px;
+  color: #555;
+}

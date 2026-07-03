@@ -1,0 +1,149 @@
+/* Container */
+.classesContainer {
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Header */
+.pageHeader h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.pageHeader p {
+  opacity: 0.7;
+  margin-top: 5px;
+}
+
+/* Refresh */
+.refreshBtn {
+  margin: 15px 0;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #22c55e;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.refreshBtn:hover {
+  transform: scale(1.05);
+}
+
+/* List */
+.classList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Card */
+.classCard {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.classCard:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Header */
+.classHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Info */
+.headerInfo h3 {
+  margin: 0;
+}
+
+.headerInfo p {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* Badge */
+.badge {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.live {
+  background: red;
+}
+
+.scheduled {
+  background: gray;
+}
+
+/* Info Rows */
+.classInfo {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.8;
+}
+
+/* Join Button */
+.joinBtn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #22c55e;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  transition: 0.3s ease;
+}
+
+.joinBtn:hover {
+  transform: scale(1.03);
+}
+
+.joinBtn.disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+/* Loader */
+.loader {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Empty */
+.emptyText {
+  text-align: center;
+  opacity: 0.7;
+}

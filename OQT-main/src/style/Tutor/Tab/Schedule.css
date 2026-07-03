@@ -1,0 +1,238 @@
+.schedulePage {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f7f8fc;
+  min-height: 100vh;
+}
+
+/* ================= HEADER (COLORED + MODERN) ================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 18px;
+  margin-bottom: 20px;
+
+  background: linear-gradient(135deg, #1d3557, #2a9d8f);
+  color: white;
+
+  border-radius: 12px;
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header button {
+  padding: 8px 14px;
+
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+  font-weight: 600;
+
+  transition: 0.25s ease;
+}
+
+.header button:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ================= LOADER ================= */
+
+.loader {
+  text-align: center;
+  margin: 20px;
+  font-weight: bold;
+  color: #1d3557;
+}
+
+/* ================= GRID WRAPPER ================= */
+
+.gridContainer {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+
+  padding-bottom: 10px;
+}
+
+/* ================= TIME COLUMN ================= */
+
+.timeColumn {
+  width: 95px;
+  background: white;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+}
+
+/* sticky-like header */
+.timeColumn .columnHeader {
+  background: #1d3557;
+  color: white;
+
+  font-weight: 700;
+  text-align: center;
+
+  padding: 10px;
+  font-size: 13px;
+}
+
+.timeCell {
+  padding: 10px;
+
+  border-bottom: 1px solid #eef2f7;
+
+  font-size: 12px;
+  color: #374151;
+
+  text-align: center;
+
+  transition: 0.2s ease;
+}
+
+.timeCell:hover {
+  background: #f1f5f9;
+}
+
+/* ================= DAYS GRID ================= */
+
+.daysGrid {
+  display: flex;
+  gap: 10px;
+}
+
+/* ================= DAY COLUMN ================= */
+
+.dayColumn {
+  background: white;
+
+  border-radius: 12px;
+
+  min-width: 110px;
+
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+
+  overflow: hidden;
+}
+
+/* colored header per day */
+.dayColumn .columnHeader {
+  background: linear-gradient(135deg, #2a9d8f, #264653);
+  color: white;
+
+  text-align: center;
+
+  font-weight: 700;
+  font-size: 13px;
+
+  padding: 10px;
+
+  letter-spacing: 0.5px;
+}
+
+/* ================= SLOT CELL ================= */
+
+.checkboxCell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 10px;
+
+  border-bottom: 1px solid #f1f5f9;
+
+  transition: 0.2s ease;
+
+  cursor: pointer;
+}
+
+.checkboxCell:hover {
+  background: #ecfdf5;
+}
+
+/* checkbox styling */
+.checkboxCell input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+
+  accent-color: #2a9d8f;
+
+  cursor: pointer;
+
+  transform: scale(1.05);
+}
+
+/* ================= ACTIVE STATE FEEL ================= */
+
+.checkboxCell input[type="checkbox"]:checked {
+  filter: drop-shadow(0 0 2px #2a9d8f);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .gridContainer {
+    flex-direction: column;
+  }
+
+  .daysGrid {
+    flex-wrap: wrap;
+  }
+
+  .timeColumn {
+    width: 100%;
+  }
+}/* ================= MAIN PAGE HEADER ================= */
+
+.pageTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+  padding: 16px 18px;
+
+  background: linear-gradient(135deg, #0f172a, #2a9d8f);
+  color: white;
+
+  border-radius: 14px;
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.pageTitle h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pageTitle span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* optional badge/button style (if you want later) */
+.pageTitle .badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}

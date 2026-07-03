@@ -1,169 +1,317 @@
-/* Login Page Wrapper */
+/* =========================
+   GLOBAL BACKGROUND
+========================= */
 
-.login-wrapper{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-family:"Segoe UI", sans-serif;
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    background: linear-gradient(270deg,#020617,#0f172a,#1e293b,#020617);
-    background-size:600% 600%;
-    animation:bgMove 12s ease infinite;
+  background: linear-gradient(-45deg, #eef2f3, #d9e4dd, #f5f7fa, #e8f0ec);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+
+  font-family: "Segoe UI", sans-serif;
+  padding: 40px;
+  box-sizing: border-box;
 }
 
-/* Animated background */
-
-@keyframes bgMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
+/* background animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-/* Login Card */
+/* =========================
+   MAIN CARD
+========================= */
 
-.login-card{
+.login-card {
+  width: 980px;
+  height: 620px;
+  display: flex;
+  border-radius: 22px;
+  overflow: hidden;
 
-    width:380px;
-    padding:40px 35px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.05);
-    backdrop-filter:blur(18px);
-
-    box-shadow:
-        0 20px 50px rgba(0,0,0,.45),
-        inset 0 0 0 1px rgba(255,255,255,.05);
-
-    text-align:center;
-    color:white;
-
-    animation:cardFloat 6s ease-in-out infinite;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
 }
 
-/* Floating card animation */
-
-@keyframes cardFloat{
-    0%{transform:translateY(0);}
-    50%{transform:translateY(-10px);}
-    100%{transform:translateY(0);}
+/* card animation */
+@keyframes fadeInUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-/* Heading */
+/* =========================
+   LEFT PANEL (BRAND SIDE)
+========================= */
 
-.login-card h2{
-    margin-bottom:20px;
-    font-weight:600;
-    letter-spacing:1px;
+.logo-container {
+  width: 45%;
+  background: linear-gradient(135deg, #0a5c3a, #0f7a4f);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+
+  padding: 40px;
+  position: relative;
 }
 
-/* Inputs */
-
-.login-card input{
-
-    width:100%;
-    padding:12px 14px;
-    margin-bottom:15px;
-
-    border-radius:8px;
-    border:1px solid rgba(255,255,255,0.15);
-
-    background:rgba(255,255,255,0.05);
-    color:white;
-
-    transition:all .3s ease;
+/* floating animation effect */
+.logo-container::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  top: -50px;
+  left: -50px;
+  animation: float 6s ease-in-out infinite;
 }
 
-.login-card input::placeholder{
-    color:#cbd5f5;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(20px); }
 }
 
-/* Focus animation */
-
-.login-card input:focus{
-
-    outline:none;
-    border-color:#22c55e;
-
-    box-shadow:0 0 10px rgba(34,197,94,.6);
-    background:rgba(255,255,255,0.08);
+.logo {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  z-index: 2;
+  transition: transform 0.4s ease;
 }
 
-/* Buttons */
-
-.login-btn{
-    width:100%;
-    padding:12px;
-
-    border:none;
-    border-radius:8px;
-
-    font-size:15px;
-    font-weight:600;
-
-    cursor:pointer;
-    transition:all .3s ease;
+.logo:hover {
+  transform: scale(1.05) rotate(2deg);
 }
 
-/* Login Button */
+/* =========================
+   RIGHT FORM AREA
+========================= */
 
-.login-btn.primary{
+.form-container {
+  width: 55%;
+  padding: 60px 50px;
 
-    background:linear-gradient(135deg,#22c55e,#4ade80);
-    color:#052e16;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+
+  animation: slideRight 0.8s ease;
 }
 
-.login-btn.primary:hover{
-
-    transform:translateY(-2px);
-
-    box-shadow:0 8px 20px rgba(34,197,94,.5);
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-/* Back Button */
+/* =========================
+   INPUTS (INTERACTIVE)
+========================= */
 
-.login-btn.outline{
+.input {
+  width: 100%;
+  height: 50px;
+  border-radius: 12px;
+  border: 1.5px solid #ddd;
+  padding: 0 14px;
+  font-size: 15px;
+  outline: none;
 
-    margin-top:12px;
-
-    background:transparent;
-    border:1px solid rgba(255,255,255,.3);
-    color:white;
+  transition: all 0.3s ease;
+  background: #fafafa;
 }
 
-.login-btn.outline:hover{
-
-    background:white;
-    color:#111827;
+.input:focus {
+  background: #fff;
+  border-color: #0a5c3a;
+  box-shadow: 0 0 0 4px rgba(10, 92, 58, 0.12);
+  transform: scale(1.01);
 }
 
-/* Logo Animation */
+/* =========================
+   LOGIN BUTTON
+========================= */
 
-.login-card img{
-    animation:logoMove 4s ease-in-out infinite;
+.login-button {
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  border: none;
+
+  background: linear-gradient(135deg, #0a5c3a, #0f7a4f);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-@keyframes logoMove{
-    0%{transform:translateY(0);}
-    50%{transform:translateY(-6px);}
-    100%{transform:translateY(0);}
+/* button hover glow */
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(10, 92, 58, 0.25);
 }
 
-/* Messages */
-
-.login-message{
-    margin-bottom:12px;
-    font-size:14px;
+/* ripple effect */
+.login-button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
 }
 
-/* Mobile */
-
-@media(max-width:480px){
-
-.login-card{
-    width:90%;
-    padding:30px 25px;
+.login-button:active::after {
+  width: 300px;
+  height: 300px;
 }
 
+/* =========================
+   CHECKBOX ROW
+========================= */
+
+.remember-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #444;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #0a5c3a;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.link-btn:hover {
+  color: #06331f;
+  text-decoration: underline;
+  transform: translateX(3px);
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.info-text {
+  text-align: center;
+  font-size: 15px;
+  color: #666;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #e6e6e6;
+  margin: 10px 0;
+}
+
+.signup-text {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* =========================
+   ROLE BUTTONS
+========================= */
+
+.role-container {
+  display: flex;
+  gap: 15px;
+}
+
+.role-button {
+  flex: 1;
+  height: 48px;
+  border-radius: 12px;
+  border: none;
+
+  background: #0a5c3a;
+  color: #fff;
+  font-size: 15px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.role-button:hover {
+  background: #07402a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   LOADER OVERLAY
+========================= */
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  backdrop-filter: blur(5px);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .login-card {
+    flex-direction: column;
+    width: 95%;
+    height: auto;
+  }
+
+  .logo-container {
+    width: 100%;
+    padding: 40px;
+  }
+
+  .form-container {
+    width: 100%;
+    padding: 40px;
+  }
 }

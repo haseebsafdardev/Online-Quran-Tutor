@@ -1,0 +1,332 @@
+/* Schedule.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.schedule-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(4, 14, 8, 0.92), rgba(4, 14, 8, 0.95)),
+    url("https://images.unsplash.com/photo-1542816417-0983670d44a3?q=80&w=1600&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.schedule-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left,
+      rgba(34, 197, 94, 0.12),
+      transparent 30%),
+    radial-gradient(circle at bottom right,
+      rgba(22, 163, 74, 0.14),
+      transparent 30%);
+  pointer-events: none;
+}
+
+.schedule-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1600px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* Header */
+
+.schedule-header {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 30px;
+  padding: 30px;
+  margin-bottom: 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  animation: fadeIn 0.7s ease;
+}
+
+.schedule-header h1 {
+  color: white;
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.schedule-header p {
+  color: rgba(255,255,255,0.75);
+  font-size: 15px;
+  max-width: 650px;
+  line-height: 1.7;
+}
+
+.refresh-btn {
+  background: linear-gradient(135deg,#16a34a,#15803d);
+  border: none;
+  padding: 14px 30px;
+  border-radius: 16px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.refresh-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(22,163,74,0.35);
+}
+
+/* Schedule Table */
+
+.schedule-table-wrapper {
+  display: flex;
+  overflow-x: auto;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  animation: slideUp 0.8s ease;
+}
+
+/* Column */
+
+.time-column,
+.day-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.days-wrapper {
+  display: flex;
+  flex: 1;
+}
+
+/* Header */
+
+.column-header {
+  height: 80px;
+  min-width: 120px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+}
+
+.column-header span {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Time Cell */
+
+.time-cell {
+  height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: rgba(255,255,255,0.85);
+  font-size: 15px;
+  font-weight: 600;
+
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Slot */
+
+.slot-cell {
+  width: 120px;
+  height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-right: 1px solid rgba(255,255,255,0.06);
+
+  transition: 0.3s ease;
+}
+
+.slot-cell:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.booked-slot {
+  background: rgba(34,197,94,0.15);
+}
+
+.available-slot {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Checkbox */
+
+.checkbox-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.checkbox-container input {
+  opacity: 0;
+  position: absolute;
+}
+
+.custom-checkmark {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,0.3);
+  display: block;
+  transition: 0.3s ease;
+  background: rgba(255,255,255,0.05);
+}
+
+.checkbox-container input:checked + .custom-checkmark {
+  background: linear-gradient(135deg,#22c55e,#16a34a);
+  border-color: transparent;
+  box-shadow: 0 0 20px rgba(34,197,94,0.5);
+}
+
+.checkbox-container input:checked + .custom-checkmark::after {
+  content: "✓";
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* Loader */
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+  backdrop-filter: blur(5px);
+}
+
+.loader-box {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  padding: 35px 50px;
+  border-radius: 25px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.loader-box p {
+  margin-top: 15px;
+  color: white;
+  font-weight: 600;
+}
+
+.spinner {
+  width: 55px;
+  height: 55px;
+  border: 5px solid rgba(255,255,255,0.15);
+  border-top-color: #22c55e;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: auto;
+}
+
+/* Animations */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+
+  .schedule-container {
+    padding: 20px;
+  }
+
+  .schedule-header {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .schedule-header h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .column-header {
+    min-width: 90px;
+  }
+
+  .slot-cell {
+    width: 90px;
+  }
+
+  .time-cell {
+    font-size: 13px;
+  }
+
+  .schedule-header h1 {
+    font-size: 26px;
+  }
+}

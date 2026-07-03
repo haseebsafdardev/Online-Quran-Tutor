@@ -1,120 +1,164 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import '../../style/Student/signup.css';
-import { ipconfig } from "../../config";
-import { useAuth } from "../../context/Auth";
-export default function Login() {
+/* eslint-disable no-unused-vars */
 
-  const { login } = useAuth();
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "../../style/Authentication/Login.css";
+
+import logo from "../../assets/logo.png";
+
+import { Base_URL } from "../../Config";
+import { useAuth } from "../../context/auth";
+import Loader from "../../components/Loader";
+
+export default function LoginScreen() {
   const navigate = useNavigate();
+
+  const { login, loginUserwithoutremember } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [success, setSuccess] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setloading] = useState(false);
+  const [rememberme, setRememberme] = useState(false);
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setMessage("");
-    setLoading(true);
+  const onlogin = async () => {
+    if (!email || !password) {
+      alert("Please fill all the fields!");
+      return;
+    }
 
     try {
+      setloading(true);
+
       const response = await fetch(
-  `${ipconfig}auth/login?email=${email}&password=${password}`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    }
-  }
-);
+        `${Base_URL}auth/login?email=${email}&password=${password}`,
+        {
+          method: "POST",
+        },
+      );
+
       console.log(response);
-      const result = await response.json();
-      setLoading(false);
-      if (!response.ok) {
-        throw new Error(result.message || "Login failed");
+
+      const json = await response.json();
+
+      if (!response.ok || json?.statusCode === 401) {
+        alert(json.message || "Invalid Email or Password!");
+        return;
       }
 
-      setSuccess(true);
-      await login(result?.user);
-      if (result?.user?.userType === "Student" || result?.user?.userType === "Child") {
-        navigate("/student-dashboard");
-      } else if (result?.user?.userType === "Tutor") {
-        navigate("/tutor-dashboard");
-      } else if (result?.user?.userType === "Guardian") {
-        navigate("/tutor-dashboard");
+      const userdata = json?.user;
+
+      if (!userdata) {
+        alert("Login failed!");
+        return;
       }
 
+      alert("Login successful.");
+
+      // Remember Me Logic
+      if (rememberme) {
+        await login(userdata);
+      } else {
+        loginUserwithoutremember(userdata);
+      }
+
+      // Navigate Dashboard
+      const route =
+        userdata.userType === "Child" || userdata.userType === "Student"
+          ? "/Student-Dashboard"
+          : `/${userdata.userType}-Dashboard`;
+      navigate(route, { replace: true });
     } catch (error) {
-      setLoading(false);
-      setMessage(error.message);
+      console.log("Login error:", error);
+      alert("Server Error!");
+    } finally {
+      setloading(false);
     }
   };
 
-
   return (
-    <div className="signup-wrapper" style={{ position: "relative" }}>
+    <div className="login-container">
+      {/* Loader */}
+      {loading && (
+        <div className="loader-overlay">
+          <Loader message="Loading..." />
+        </div>
+      )}
 
-      <div className="signup-card">
+      <div className="login-card">
         {/* Logo */}
-        <img
-          src="/Logo.png"
-          alt="Online Quran Tutor"
-          style={{ width: "120px", marginBottom: "12px" }}
-        />
+        <div className="logo-container">
+          <img src={logo} alt="logo" className="logo" />
+        </div>
 
-        <h2>Login</h2>
-
-        {message && (
-          <div style={{ color: "#ff6b6b", marginBottom: 12 }}>{message}</div>
-        )}
-
-        {success && (
-          <div style={{ color: "#22c55e", marginBottom: 12 }}>
-            Login successful! Redirecting...
-          </div>
-        )}
-
-        <form onSubmit={handleLogin}>
+        {/* Form */}
+        <div className="form-container">
+          {/* Email */}
           <input
             type="email"
+            className="input"
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            required
           />
 
+          {/* Password */}
           <input
             type="password"
+            className="input"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            required
           />
 
-          <button type="submit" className="btn primary" disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
+          {/* Remember Me */}
+          <div className="remember-container">
+            <input
+              type="checkbox"
+              checked={rememberme}
+              onChange={() => setRememberme(!rememberme)}
+            />
+
+            <span>Remember Me</span>
+          </div>
+
+          {/* Login Button */}
+          <button onClick={onlogin} className="login-button">
+            Login
           </button>
-        </form>
 
-        {/* <p
-          style={{
-            marginTop: 10,
-            fontSize: 14,
-            cursor: "pointer",
-            textDecoration: "underline",
-          }}
-          onClick={() => navigate("/forgot-password")}
-        >
-          Forgot Password?
-        </p> */}
+          {/* Forgot Password */}
+          <button
+            className="link-btn"
+            onClick={() => navigate("/ValidateEmail")}
+          >
+            Forgot your Password?
+          </button>
 
-        <button className="btn outline" onClick={() => navigate("/")}>
-          Back
-        </button>
+          {/* Signup Text */}
+          <p className="info-text">Don't have an account?</p>
+
+          <div className="divider"></div>
+
+          <h2 className="signup-text">Sign Up</h2>
+
+          {/* Role Buttons */}
+          <div className="role-container">
+            <button
+              className="role-button"
+              onClick={() => navigate("/signup-student")}
+            >
+              Student
+            </button>
+
+            <button
+              className="role-button"
+              onClick={() => navigate("/signup-tutor")}
+            >
+              Tutor
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
-
